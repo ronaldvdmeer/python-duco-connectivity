@@ -94,7 +94,7 @@ async def test_live_reads_core_device_info(
     assert lan_info.mac
     assert isinstance(lan_info.host_name, HostName)
     assert lan_info.host_name
-    assert remaining_writes >= 0
+    assert remaining_writes is None or remaining_writes >= 0
 
 
 async def test_live_reads_typed_config_families(

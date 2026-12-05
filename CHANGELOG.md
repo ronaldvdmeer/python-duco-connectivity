@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Optional write budget**: `async_get_write_requests_remaining()` now
+  returns `None` when the board reports that the write budget is unsupported.
+  A reported budget of `0` still means no write requests remain, and other
+  API errors still raise exceptions.
+
 ## [0.18.0] - 2026-09-15
 
 ### Added
