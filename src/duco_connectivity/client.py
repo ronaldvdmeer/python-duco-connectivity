@@ -2298,12 +2298,17 @@ class DucoClient:
 
         return self._parse_node(payload)
 
-    async def async_get_write_requests_remaining(self) -> int:
-        """Return the remaining write budget reported by the box."""
-        payload = await self.async_get_info(
-            module="General",
-            submodule="PublicApi",
-        )
+    async def async_get_write_requests_remaining(self) -> int | None:
+        """Return the remaining write budget, or None if the box does not support it."""
+        try:
+            payload = await self.async_get_info(
+                module="General",
+                submodule="PublicApi",
+            )
+        except DucoResponseError as err:
+            if _is_unsupported_optional_endpoint_error(err, "/info"):
+                return None
+            raise
         return int(self._read_wrapped_value(payload["General"]["PublicApi"], "WriteReqCntRemain"))
 
     async def async_get_time_filter_remaining(self) -> int | None:
@@ -2470,7 +2475,7 @@ class DucoClient:
             raise DucoError(msg)
         return updated_target
 
-    async def async_get_write_req_remaining(self) -> int:
+    async def async_get_write_req_remaining(self) -> int | None:
         """Backward-compatible alias for the old write budget method name."""
         caller = _compat_caller()
         if caller is None:

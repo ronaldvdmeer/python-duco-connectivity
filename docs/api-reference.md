@@ -225,10 +225,10 @@ python tools/api_reference.py write
   - Surface: typed
   - Summary: Return detailed information for a specific node.
   - Details: [nodes.md](nodes.md)
-- `async_get_write_requests_remaining() -> int`
+- `async_get_write_requests_remaining() -> int | None`
   - Endpoint: `GET /info?module=General&submodule=PublicApi`
   - Surface: typed
-  - Summary: Return the remaining write budget reported by the box.
+  - Summary: Return the remaining write budget, or None if the box does not support it.
 - `async_get_bypass_supply_temperature_target(zone_id: int) -> BypassSupplyTemperatureTarget`
   - Endpoint: `GET /config?module=HeatRecovery&submodule=Bypass&parameter=TempSupTgtZone{zone}`
   - Surface: wrapper

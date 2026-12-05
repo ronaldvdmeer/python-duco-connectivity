@@ -4294,6 +4294,31 @@ async def test_get_write_requests_remaining_is_parsed() -> None:
     assert remaining == 197
 
 
+async def test_get_write_requests_remaining_returns_none_when_unsupported() -> None:
+    """An unsupported write budget should not be reported as exhausted."""
+    mock_response = _response(status=400, text_payload='{"Code":3,"Result":"FAILED"}')
+
+    async with aiohttp.ClientSession() as session:
+        client = DucoClient(session=session, host="192.0.2.94")
+        with patch.object(session, "request", _request(mock_response)):
+            assert await client.async_get_write_requests_remaining() is None
+
+
+async def test_get_write_requests_remaining_reraises_other_bad_requests() -> None:
+    """A different bad request response is not an unsupported write budget."""
+    mock_response = _response(status=400, text_payload='{"Code":4,"Result":"FAILED"}')
+
+    async with aiohttp.ClientSession() as session:
+        client = DucoClient(session=session, host="192.0.2.94")
+        with (
+            patch.object(session, "request", _request(mock_response)),
+            pytest.raises(DucoResponseError) as err,
+        ):
+            await client.async_get_write_requests_remaining()
+
+    assert err.value.status == 400
+
+
 async def test_get_time_filter_remaining_is_parsed() -> None:
     """Heat recovery filter time should be parsed when the box reports it."""
     payload: dict[str, object] = {"HeatRecovery": {"General": {"TimeFilterRemain": {"Val": 180}}}}

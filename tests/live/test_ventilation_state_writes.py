@@ -89,6 +89,8 @@ async def test_live_ventilation_state_round_trip(
         )
 
     writes_before = await live_client.async_get_write_requests_remaining()
+    if writes_before is None:
+        pytest.skip("Duco box does not report its write budget")
     minimum_required_writes = len(distinct_targets) + 1
     if writes_before < minimum_required_writes:
         pytest.skip(
@@ -135,4 +137,5 @@ async def test_live_ventilation_state_round_trip(
         f"supported={','.join(supported_states)}"
     )
     assert validated_states == list(distinct_targets)
+    assert writes_after is not None
     assert 0 <= writes_after <= writes_before

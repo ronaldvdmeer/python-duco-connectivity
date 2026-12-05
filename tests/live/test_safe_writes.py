@@ -26,6 +26,8 @@ async def test_live_noop_timezone_write_round_trip(
 ) -> None:
     """Round-trip the current timezone value through PATCH /config."""
     before_remaining = await live_client.async_get_write_requests_remaining()
+    if before_remaining is None:
+        pytest.skip("Duco box does not report its write budget")
     if before_remaining < 1:
         pytest.skip("No Duco write requests remain for a live write test")
 
@@ -66,6 +68,7 @@ async def test_live_noop_timezone_write_round_trip(
         f"timezone_round_trip value={time_zone.value} "
         f"writes_before={before_remaining} writes_after={after_remaining}"
     )
+    assert after_remaining is not None
     assert 0 <= after_remaining <= before_remaining
 
 
@@ -75,6 +78,8 @@ async def test_live_noop_zone_name_write_round_trip(
 ) -> None:
     """Round-trip the current zone name through PATCH /config/zones/{zone}."""
     before_remaining = await live_client.async_get_write_requests_remaining()
+    if before_remaining is None:
+        pytest.skip("Duco box does not report its write budget")
     if before_remaining < 1:
         pytest.skip("No Duco write requests remain for a live zone write test")
 
@@ -107,6 +112,7 @@ async def test_live_noop_zone_name_write_round_trip(
         f"zone_name_round_trip zone={zone.zone_id} value={zone.name.value!r} "
         f"writes_before={before_remaining} writes_after={after_remaining}"
     )
+    assert after_remaining is not None
     assert 0 <= after_remaining <= before_remaining
 
 
@@ -116,6 +122,8 @@ async def test_live_noop_bypass_supply_temperature_target_round_trip(
 ) -> None:
     """Round-trip the current bypass target through the Celsius convenience helper."""
     before_remaining = await live_client.async_get_write_requests_remaining()
+    if before_remaining is None:
+        pytest.skip("Duco box does not report its write budget")
     if before_remaining < 1:
         pytest.skip("No Duco write requests remain for a live bypass write test")
 
@@ -146,4 +154,5 @@ async def test_live_noop_bypass_supply_temperature_target_round_trip(
         f"bypass_target_round_trip zone={target.zone_id} value={target.value} "
         f"writes_before={before_remaining} writes_after={after_remaining}"
     )
+    assert after_remaining is not None
     assert 0 <= after_remaining <= before_remaining

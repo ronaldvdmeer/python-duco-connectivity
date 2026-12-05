@@ -41,9 +41,9 @@ in the development examples below.
 ## Error handling
 
 Discovery-style helpers use their natural empty result when a Duco box reports
-an optional capability as unsupported: filter time returns `None`, ventilation
-temperatures return an empty `VentilationTemperatureInfo`, and bulk bypass
-targets return `{}`. Malformed responses and operational failures remain
+an optional capability as unsupported: filter time and the write budget return
+`None`, ventilation temperatures return an empty `VentilationTemperatureInfo`,
+and bulk bypass targets return `{}`. Malformed responses and operational failures remain
 exceptions. The strict parameter-specific bypass helper raises
 `DucoUnsupportedCapabilityError` for an unsupported target; this
 `DucoResponseError` subclass preserves the HTTP status, path, and response body.
