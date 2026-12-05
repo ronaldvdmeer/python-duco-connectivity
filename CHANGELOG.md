@@ -7,12 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-05
+
 ### Fixed
 
 - **Optional write budget**: `async_get_write_requests_remaining()` now
   returns `None` when the board reports that the write budget is unsupported.
   A reported budget of `0` still means no write requests remain, and other
-  API errors still raise exceptions.
+  API errors still raise exceptions
+  ([#156](https://github.com/ronaldvdmeer/python-duco-connectivity/pull/156)).
 
 ## [0.18.0] - 2026-09-15
 
@@ -314,7 +317,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI validation with pytest, Ruff, mypy, Bandit, and pip-audit.
 - PyPI Trusted Publishing workflow for tagged releases.
 
-[Unreleased]: https://github.com/ronaldvdmeer/python-duco-connectivity/compare/v0.18.0...HEAD
+[Unreleased]: https://github.com/ronaldvdmeer/python-duco-connectivity/compare/v0.19.0...HEAD
+[0.19.0]: https://github.com/ronaldvdmeer/python-duco-connectivity/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/ronaldvdmeer/python-duco-connectivity/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/ronaldvdmeer/python-duco-connectivity/releases/tag/v0.17.0
 [0.16.0]: https://github.com/ronaldvdmeer/python-duco-connectivity/releases/tag/v0.16.0
